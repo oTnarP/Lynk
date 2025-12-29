@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <title>Lynk - Write it, Link it, Share it</title>
+    <meta name="title" content="Lynk - Write it, Link it, Share it">
+    <meta name="description" content="A distraction-free writing tool that lives in your browser. Lynk stores your notes securely in the URL itself. No database, no accounts, just instant sharing.">
+    <meta name="keywords" content="text editor, markdown, url notes, serverless, distraction-free writing, secure notes, lynk">
+    <meta name="author" content="Lynk">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://unicodeit.com/">
+    <meta property="og:title" content="Lynk - Write it, Link it, Share it">
+    <meta property="og:description" content="Write deeply. Share instantly. Your note is the link.">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Lynk - Write it, Link it, Share it">
+    <meta property="twitter:description" content="Write deeply. Share instantly. Your note is the link.">
+
+    <link rel="icon" type="image/x-icon" href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <article contenteditable="plaintext-only" spellcheck="false" id="editor"></article>
+
+    <div class="toolbar" id="toolbar">
+        <span id="stats">0 w · 0 c</span>
+        <div class="divider"></div>
+        <button onclick="toggleTheme()" id="themeBtn" title="Switch Theme"><span>Theme</span></button>
+        <div class="divider"></div>
+        <button onclick="openQR()" title="View QR Code">QR</button>
+        <button onclick="copyLink()" id="shareBtn">Share</button>
+        <button onclick="download()">Save</button>
+    </div>
+
+    <div class="modal-overlay" id="qrModal" onclick="closeQR(event)">
+        <div class="qr-box">
+            <div id="qrcode"></div>
+            <div class="qr-actions">
+                <button onclick="saveQR()" title="Download image">Save JPG</button>
+                <button onclick="copyQR()" id="copyQrBtn" title="Copy image to clipboard">Copy Image</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

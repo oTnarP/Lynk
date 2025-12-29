@@ -1,0 +1,200 @@
+/* --- DESIGN VARIABLES --- */
+:root {
+    --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 100%);
+    --paper-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #374151;
+    --text-muted: #9ca3af;
+    --shadow-paper: 0 20px 40px -10px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.5) inset;
+    --shadow-toolbar: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+    --caret-color: #2563eb;
+    --font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --modal-bg: rgba(255, 255, 255, 0.85);
+}
+
+:root.dark {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --paper-bg: rgba(30, 41, 59, 0.85);
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --shadow-paper: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05) inset;
+    --shadow-toolbar: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+    --caret-color: #60a5fa;
+    --modal-bg: rgba(30, 41, 59, 0.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    color: var(--text-main);
+    font-family: var(--font-stack);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px 100px 20px;
+    transition: color 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* --- THE PAPER SHEET --- */
+article {
+    background-color: var(--paper-bg);
+    width: 100%;
+    max-width: 800px;
+    min-height: 85vh;
+    padding: 60px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-paper);
+    font-size: 19px;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+    outline: none;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    position: relative;
+    backdrop-filter: blur(10px);
+    caret-color: var(--caret-color);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.1s;
+}
+
+article:empty::before {
+    content: "Start writing...";
+    color: var(--text-muted);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* --- THE FLOATING TOOLBAR --- */
+.toolbar {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: var(--glass-border);
+    padding: 10px 20px;
+    border-radius: 100px;
+    box-shadow: var(--shadow-toolbar);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    z-index: 100;
+}
+
+:root.dark .toolbar { background: rgba(0, 0, 0, 0.3); }
+
+.divider { width: 1px; height: 18px; background: var(--text-muted); opacity: 0.3; }
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+button:hover { background-color: rgba(125, 125, 125, 0.1); transform: translateY(-2px); }
+button:active { transform: scale(0.95); }
+
+#stats {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    min-width: 110px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* --- QR MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 200;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.qr-box {
+    background: var(--modal-bg);
+    padding: 25px;
+    border-radius: 20px;
+    border: var(--glass-border);
+    box-shadow: var(--shadow-paper);
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 90%;
+}
+
+.modal-overlay.active .qr-box { transform: scale(1); }
+
+#qrcode {
+    margin: 0 auto 15px auto;
+    padding: 10px;
+    background: white;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+#qrcode img { max-width: 100%; height: auto; display: block; }
+
+/* QR Actions */
+.qr-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.qr-actions button {
+    border: 1px solid var(--glass-border);
+    background-color: rgba(125, 125, 125, 0.05);
+}
+.qr-actions button:hover { background-color: rgba(125, 125, 125, 0.15); }
+
+/* --- ANIMATIONS --- */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(40px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; }
+}
+
+@media (max-width: 768px) {
+    body { padding: 0; }
+    article { border-radius: 0; min-height: 100vh; padding: 80px 20px 140px 20px; font-size: 17px; box-shadow: none; }
+    .toolbar { bottom: 20px; width: 92%; justify-content: space-between; padding: 12px 10px; gap: 4px; }
+    #stats { min-width: auto; text-align: left; font-size: 11px; }
+    button { padding: 8px 8px; font-size: 12px; }
+}
